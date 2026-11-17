@@ -169,10 +169,15 @@ Primary Responsibility: Produce a session summary, event timeline, and error-fre
 Methods to take note of: generateReport
 
 
-**3. API Documentation**
+**3. JavaDocs Documentation**
 
+Main Classes 
 
-[JAVADOCS]
+https://ryan7593.github.io/COMP3607-Group-Project-Group19/apidocs/
+
+Test Classes
+
+https://ryan7593.github.io/COMP3607-Group-Project-Group19/testapidocs/
 
 
 **4. Testing, Evaluation**
