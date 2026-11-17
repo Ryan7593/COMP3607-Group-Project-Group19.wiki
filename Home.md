@@ -1,17 +1,21 @@
 BlueJ Telemetry Analytics Plugin
-COMP3607 — Code Documentation
+COMP3607 - Code Documentation
 Project version: 1.0
 Repository: https://github.com/Ryan7593/COMP3607-Group-Project-Group19.git
 Demonstration: [INSERT ACCESSIBLE DEMO VIDEO LINK]
 
+
 **1. Introduction to Members, Purpose, Scope, Objectives**
+
 
 **1.1 Project purpose**
 
 The BlueJ Telemetry Analytics Plugin is a Java extension intended to observe programming activity in the BlueJ IDE and produce reports that help summarize a programming session. It listens for project/package, compilation, class, and method-invocation events, and monitors changes in open Java editors. Events are stored in memory, analyzed, and exported as JSON and PDF reports.
 The project is designed to make activity during programming sessions easier to review, including compilation attempts, compilation errors, program execution, editor activity, and changes to classes.
 
+
 **1.2 Team and contributions**
+
 
 Sanjay Ramoutar - 816044948
 Contributions: Telemetry Data Collection, Data Formatting, Export (JSON) and Reporting (PDF), Unit Testing and Quality Assurance (JUnit)
@@ -22,7 +26,9 @@ Contributions: Telemetry Data Collection, Data Formatting, Export (JSON) and Rep
 Ryan Mc Comie - 816046500
 Contributions: Telemetry Data Collection, Data Formatting, Export (JSON) and Reporting (PDF), Unit Testing and Quality Assurance (JUnit)
 
+
 **1.3 Scope and objectives**
+
 
 Telemetry Data Collection: 
 This must listen for and record key student actions within BlueJ such as project and class lifecycle, editor interactions, compilation events, execution events
@@ -39,10 +45,11 @@ This plugin will monitor user interactions within BlueJ to collect telemetry dat
 
 The plugin shall generate a structured JSON file and a PDF report summarizing the telemetry data collected during the individual coding sessions. The JSON file will include timestamped events and key-value pairs such as session_duration, total_compilations, successful_compilations, failed_compilations, total_errors, total_executions, and average_time_between_compilations. The PDF report will be a maximum of 3 pages and will include a summary table displaying these key-value pairs as well as two visualization charts: a bar chart comparing successful and failed compilations and a timeline chart illustrating compilation activity throughout the session. This report will focus on individual coding sessions rather than long-term user analytics.
 
-
 The plugin will be developed in Java using the BlueJ Extensions API and packaged as a Maven project. It shall incorporate the Observer, Adapter, and Command design patterns while adhering to SOLID principles. Observer will monitor BlueJ events, Adapter will standardise telemetry data, and Command will encapsulate user actions as objects for processing. Events will be temporarily stored in memory and processed using background threads to minimise any performance disruption. Our plugin will track one coding session at a time and save collected data locally upon completion. JUnit5 tests will verify functionality while GitHub will support collaboration and version control.
 
+
 **2. System Overview and Architecture**
+
 
 **2.1 Architecture**
 
@@ -58,13 +65,18 @@ Reporting: JSONExporter creates machine-readable JSON and PDFReportGenerator pro
 
 Session lifecycle: TelemetrySession records start/end times and calculates elapsed duration.
 
+
 **2.2 Class Diagram**
+
 
 [FILL IN]
 
+
 **2.3 Design Patterns and Principles**
 
-Observer pattern — implemented through listener APIs
+
+Observer pattern - implemented through listener APIs
+
 
 TelemetryAnalyticsPlugin implements BlueJ listener interfaces, and EditorActivityListener implements DocumentListener. BlueJ/editor objects notify registered listeners when events occur. The plugin converts these notifications into telemetry records. This separates event sources from the code reacting to events.
 
@@ -82,7 +94,9 @@ The BlueJ Telemetry Analytics Plugin uses a Command design pattern to organize i
 
 Code References: TelemetryAnalyticsPlugin.exportReports() coordinates report generation by invoking JSONExporter.export() to produce the JSON report and PDFReportGenerator.generateReport() to produce the PDF report.
 
-SOLID principles — evidence and limitations
+
+SOLID principles - evidence and limitations
+
 
 Single Responsibility Principle: TelemetryEvent, TelemetryCollection, TelemetryAnalytics, and the exporters have distinct primary responsibilities. 
 
@@ -96,71 +110,79 @@ Dependency Inversion Principle: The analytics and exporters consume project data
 
 Pattern Benefits: Event listeners decouple notification from observation, the internal event model allows aggregation/export without a live BlueJ UI, separate exporters make output formats easier to maintain and test.
 
+
 **2.3 Main Classes and Responsibilities**
 
-TelemetryAnalyticsPlugin
+
+**TelemetryAnalyticsPlugin**
 
 Primary Responsibility: BlueJ extension entry point, event callbacks, session control, automatic exports
 
 Methods to take note of: startup, terminate, packageOpened, packageClosing, compileStarted, compileError, compileSucceeded, compileFailed, compileWarning, invocationFinished
 
-EditorTracker
+**EditorTracker**
 
 Primary Responsibility: Discover and attach/remove listeners for open editors using a JavaFX timeline
 
 Methods to take note of: startTracking, trackEditors, stopTracking
 
-EditorActivityListener
+**EditorActivityListener**
 
 Primary Responsibility: Record editor changes and calculate time intervals between edits
 
 Methods to take note of: textReplaced, getActiveTime, getIdleTime
 
-TelemetryEvent
+**TelemetryEvent**
 
 Primary Responsibility: Store event type, project, timestamp, and optional error/activity/class/method details
 
 Methods to take note of: Constructor; getters and setters
 
-TelemetryCollection
+**TelemetryCollection**
 
 Primary Responsibility: Add, retrieve, count, and clear recorded events
 
 Methods to take note of: addEvent, getEvents, getEventCount, clearEvents
 
-TelemetrySession
+**TelemetrySession**
 
 Primary Responsibility: Track session start, end, and duration
 
 Methods to take note of: startSession, endSession, getSessionDuration, getStarted, getEnded
 
-TelemetryAnalytics
+**TelemetryAnalytics**
 
 Primary Responsibility: Aggregate compilation, execution, error, and editor activity data
 
 Methods to take note of: getTotalCompilations, getSuccessfulCompilationsCount, getFailedCompilationsCount, getErrorCount, getExecutionCount, getAverageTimeBetweenCompilations, getTotalActiveTime, getTotalIdleTime, getErrorFrequency
 
-JSONExporter
+**JSONExporter**
 
 Primary Responsibility: Serialize session metadata, analytics, and events as JSON
 
 Methods to take note of: export
 
-PDFReportGenerator
+**PDFReportGenerator**
 
 Primary Responsibility: Produce a session summary, event timeline, and error-frequency pages
 
 Methods to take note of: generateReport
 
+
 **3. API Documentation**
+
 
 [JAVADOCS]
 
+
 **4. Testing, Evaluation**
+
 
 [TESTS]
 
+
 **5. How to Setup / Run**
+
 
 **5.1 Prerequisites**
 
@@ -174,9 +196,9 @@ Methods to take note of: generateReport
 
 In a terminal, enter the following:
 
-`mvn clean compile
-mvn test
-mvn clean package`
+`mvn clean compile`
+`mvn test`
+`mvn clean package`
 
 compile is what compiles the code.
 test is what runs the configured unit tests.
