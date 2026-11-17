@@ -94,7 +94,114 @@ Interface Segregation Principle: BlueJ supplies separate listener interfaces for
 
 Dependency Inversion Principle: The analytics and exporters consume project data classes rather than BlueJ event objects, reducing coupling.
 
+Pattern Benefits: Event listeners decouple notification from observation, the internal event model allows aggregation/export without a live BlueJ UI, separate exporters make output formats easier to maintain and test.
+
+**2.3 Main Classes and Responsibilities**
+
+TelemetryAnalyticsPlugin
+
+Primary Responsibility: BlueJ extension entry point, event callbacks, session control, automatic exports
+
+Methods to take note of: startup, terminate, packageOpened, packageClosing, compileStarted, compileError, compileSucceeded, compileFailed, compileWarning, invocationFinished
+
+EditorTracker
+
+Primary Responsibility: Discover and attach/remove listeners for open editors using a JavaFX timeline
+
+Methods to take note of: startTracking, trackEditors, stopTracking
+
+EditorActivityListener
+
+Primary Responsibility: Record editor changes and calculate time intervals between edits
+
+Methods to take note of: textReplaced, getActiveTime, getIdleTime
+
+TelemetryEvent
+
+Primary Responsibility: Store event type, project, timestamp, and optional error/activity/class/method details
+
+Methods to take note of: Constructor; getters and setters
+
+TelemetryCollection
+
+Primary Responsibility: Add, retrieve, count, and clear recorded events
+
+Methods to take note of: addEvent, getEvents, getEventCount, clearEvents
+
+TelemetrySession
+
+Primary Responsibility: Track session start, end, and duration
+
+Methods to take note of: startSession, endSession, getSessionDuration, getStarted, getEnded
+
+TelemetryAnalytics
+
+Primary Responsibility: Aggregate compilation, execution, error, and editor activity data
+
+Methods to take note of: getTotalCompilations, getSuccessfulCompilationsCount, getFailedCompilationsCount, getErrorCount, getExecutionCount, getAverageTimeBetweenCompilations, getTotalActiveTime, getTotalIdleTime, getErrorFrequency
+
+JSONExporter
+
+Primary Responsibility: Serialize session metadata, analytics, and events as JSON
+
+Methods to take note of: export
+
+PDFReportGenerator
+
+Primary Responsibility: Produce a session summary, event timeline, and error-frequency pages
+
+Methods to take note of: generateReport
+
 **3. API Documentation**
+
+[JAVADOCS]
+
+**4. Testing, Evaluation**
+
+[TESTS]
+
+**5. How to Setup / Run**
+
+**5.1 Prerequisites**
+
+- BlueJ 6.0.1, with its extension API available.
+- JDK 21 for the Maven compilation target.
+- Apache Maven.
+- A Java-capable editor such as VS Code (optional).
+- On Windows, BlueJ's JAR is expected at C:/Program Files/BlueJ/lib/bluej.jar.
+
+**5.2 Build and Test**
+
+In a terminal, enter the following:
+
+`mvn clean compile
+mvn test
+mvn clean package`
+
+compile is what compiles the code.
+test is what runs the configured unit tests.
+package is what creates a JAR file. 
+
+**5.3 Install and Run in BlueJ**
+
+1. Successfully build the project with mvn clean package.
+
+2. Locate the generated extension JAR in the Maven target folder.
+
+3. Follow BlueJ 6.0.1's extension installation procedure to make that JAR available to BlueJ. Confirm the extension is recognized and enabled. The installation path and packaging behavior must be checked against the target BlueJ installation.
+
+4. Open a Java project in BlueJ.
+
+5. Edit a Java class, compile it successfully, deliberately introduce a compile error, and run a method or program.
+
+6. Close the tracked package(s) or exit BlueJ so the session can end.
+
+7. Check the current user's home directory for the timestamped JSON and PDF reports.
+
+8. Open the JSON in a text editor and the PDF in a PDF reader. Confirm that the observed actions appear in the reports.
+
+
+
 
 
 
