@@ -69,7 +69,7 @@ Session lifecycle: TelemetrySession records start/end times and calculates elaps
 **2.2 Class Diagram**
 
 
-[FILL IN]
+<img width="1833" height="1825" alt="BlueJ Telemetry Analytics Plugin UML Class Diagram" src="https://github.com/user-attachments/assets/9d7fe139-8997-4909-ae53-c81aeddff46d" />
 
 
 **2.3 Design Patterns and Principles**
