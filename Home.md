@@ -219,8 +219,11 @@ When the tests were executed, the result was a BUILD SUCCESS message within the 
 4.4 Scope Coverage
 
 The test suite covers the main internal components and core data processing functionality. The focus was placed on the parts of the application that could be tested independently of the BlueJ interface, including telemetry storage, session management, analytics calculation, editor activity handling, JSON exportation and PDF report generation.
+
 The automated tests provide strong coverage of the internal application logic, particularly the classes responsible for telemetry data and producing reports. This helps verify that calculations such as active time and idle time, compilation statistics, execution counts and error counts behave as expected under different test conditions.
+
 Some parts of the project such as the TelemetryAnalyticsPlugin and EditorTracker, depend directly on BlueJ components. These classes are more difficult to test in isolation as they rely on the events and objects provided by the BlueJ environment. Their behavior was therefore evaluated mainly through integration testing by installing and running the extension inside BlueJ.
+
 Overall, the testing approach combined automated unit testing for the internal logic with direct BlueJ integration testing for environment dependent functionality. This provides a practical way to evaluate both the individual components of the internal system and the behaviour of the complete plugin during real coding sessions.
 
 [link to video]
