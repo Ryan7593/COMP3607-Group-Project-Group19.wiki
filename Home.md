@@ -190,9 +190,11 @@ https://ryan7593.github.io/COMP3607-Group-Project-Group19/testapidocs/
 4. Testing and Evaluation
 
 4.1 Testing Approach
+
 The BlueJ Telemetry Analytics Plugin was tested using JUnit 5 within the maven package. The aim was to verify the main functionality of the internal components of the system independent of the BlueJ interface. This allowed the data collection, analytics, JSON exporter and PDF generator to be tested in a controlled manner.
 
 4.2 Testing Classes 
+
 1) TelemetryCollectionTest - Tests the storage, retrieval and clearing of the telemetry events.
 
 2) TelemetrySessionTest - Tests the creation of the telemetry sessions and calculation of session duration 
@@ -206,6 +208,7 @@ The BlueJ Telemetry Analytics Plugin was tested using JUnit 5 within the maven p
 6) PDFReportGeneratorTest - Tests whether or not a PDF report can successfully be generated from collected telemetry data.
 
 4.3 Running the Tests 
+
 The test suite can be executed from the root directory terminal using: 
 
 `mvn test` 	or 	`mvn clean test`
@@ -217,6 +220,7 @@ Maven automatically locates and executes the tests contained in:
 When the tests were executed, the result was a BUILD SUCCESS message within the terminal.
 
 4.4 Scope Coverage
+
 The test suite covers the main internal components and core data processing functionality. The focus was placed on the parts of the application that could be tested independently of the BlueJ interface, including telemetry storage, session management, analytics calculation, editor activity handling, JSON exportation and PDF report generation.
 The automated tests provide strong coverage of the internal application logic, particularly the classes responsible for telemetry data and producing reports. This helps verify that calculations such as active time and idle time, compilation statistics, execution counts and error counts behave as expected under different test conditions.
 Some parts of the project such as the TelemetryAnalyticsPlugin and EditorTracker, depend directly on BlueJ components. These classes are more difficult to test in isolation as they rely on the events and objects provided by the BlueJ environment. Their behavior was therefore evaluated mainly through integration testing by installing and running the extension inside BlueJ.
