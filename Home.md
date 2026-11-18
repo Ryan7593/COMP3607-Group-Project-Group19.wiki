@@ -1,7 +1,11 @@
 BlueJ Telemetry Analytics Plugin
+
 COMP3607 - Code Documentation
+
 Project version: 1.0
+
 Repository: https://github.com/Ryan7593/COMP3607-Group-Project-Group19.git
+
 Demonstration: [INSERT ACCESSIBLE DEMO VIDEO LINK]
 
 
