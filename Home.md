@@ -186,9 +186,6 @@ https://ryan7593.github.io/COMP3607-Group-Project-Group19/testapidocs/
 
 **4. Testing, Evaluation**
 
-
-4. Testing and Evaluation
-
 4.1 Testing Approach
 
 The BlueJ Telemetry Analytics Plugin was tested using JUnit 5 within the maven package. The aim was to verify the main functionality of the internal components of the system independent of the BlueJ interface. This allowed the data collection, analytics, JSON exporter and PDF generator to be tested in a controlled manner.
