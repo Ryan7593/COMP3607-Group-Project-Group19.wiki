@@ -6,8 +6,7 @@ Project version: 1.0
 
 Repository: https://github.com/Ryan7593/COMP3607-Group-Project-Group19.git
 
-Demonstration: [INSERT ACCESSIBLE DEMO VIDEO LINK]
-
+Demonstration: (https://youtu.be/BD1Y3K-zzo4)
 
 **1. Introduction to Members, Purpose, Scope, Objectives**
 
@@ -226,7 +225,7 @@ Some parts of the project such as the TelemetryAnalyticsPlugin and EditorTracker
 
 Overall, the testing approach combined automated unit testing for the internal logic with direct BlueJ integration testing for environment dependent functionality. This provides a practical way to evaluate both the individual components of the internal system and the behaviour of the complete plugin during real coding sessions.
 
-[link to video]
+https://youtu.be/BD1Y3K-zzo4
 
 **5. How to Setup / Run**
 
